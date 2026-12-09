@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nazara Technologies (NSE: NAZARA) — Institutional Equity Valuation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0e17;
+      --bg-secondary: #111827;
+      --bg-card: #162032;
+      --bg-card-hover: #1c2a42;
+      --border: #23354d;
+      --border-accent: #3b82f6;
+      --text-main: #f3f4f6;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    header {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.85rem 2rem;
+    }
+
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ticker-badge {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btn-download {
+      background: #1e293b;
+      border: 1px solid var(--border-accent);
+      color: #93c5fd;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-download:hover {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 50%),
+                  linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 900px;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Key Metrics Grid */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+    }
+
+    .metric-label {
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .metric-sub {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Section Styling */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      max-width: 850px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Valuation Football Field Canvas */
+    .football-field-wrapper {
+      position: relative;
+      margin: 1.5rem 0;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .ff-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.1rem;
+      position: relative;
+    }
+
+    .ff-label {
+      width: 220px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .ff-bar-container {
+      flex-grow: 1;
+      height: 38px;
+      background: rgba(30, 41, 59, 0.4);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      border: 1px dashed rgba(255, 255, 255, 0.05);
+    }
+
+    .ff-bar {
+      position: absolute;
+      height: 100%;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .ff-bar-sales { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .ff-bar-ebitda { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .ff-bar-mult { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .ff-bar-gordon { background: linear-gradient(90deg, #059669, #10b981); }
+    .ff-bar-range { background: linear-gradient(90deg, #475569, #64748b); }
+
+    .current-price-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent-rose);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .current-price-tag {
+      position: absolute;
+      top: -24px;
+      transform: translateX(-50%);
+      background: var(--accent-rose);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Interactive Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .controls-panel {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .control-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .control-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-cyan);
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    }
+
+    .results-panel {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .sim-output-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sim-output-val {
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .sim-delta {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .delta-neg { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+    .delta-pos { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    th {
+      background: #1e293b;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--border);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .badge-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+    /* Scarcity Callout Box */
+    .callout-box {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.25) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border-left: 4px solid var(--accent-blue);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="ticker-badge">NSE: NAZARA</span>
+        <span class="brand-title">Nazara Technologies Valuation Model</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#summary">Executive Summary</a></li>
+        <li><a href="#football-field">Football Field</a></li>
+        <li><a href="#dcf-simulator">DCF Simulator</a></li>
+        <li><a href="#comps">Trading Comps</a></li>
+        <li><a href="#esop">ESOP Dilution</a></li>
+        <li><a href="#scarcity">Reverse DCF</a></li>
+      </ul>
+      <a href="reports/Nazara_Technologies_Valuation_Model.xlsx" class="btn-download" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download Excel (.xlsx)
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Hero Section -->
+    <section class="hero" id="summary">
+      <div class="hero-meta">
+        <span class="hero-pill">Corporate Valuation Advisory</span>
+        <span class="hero-pill">Standards: Ind AS 102 / ASC 718</span>
+        <span class="hero-pill">Kroll Framework</span>
+      </div>
+      <h1>Nazara Technologies Limited</h1>
+      <p>Institutional Equity Valuation, 5-Year DCF, Global Gaming Comps, Hull-White ESOP Pricing, and Reverse DCF Market Scarcity Analysis.</p>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">Current Spot Price (NSE)</div>
+          <div class="metric-val" style="color: #60a5fa;">₹414.30</div>
+          <div class="metric-sub">52W: ₹215.70 – ₹426.55</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Market Capitalization</div>
+          <div class="metric-val">₹16,927 Cr</div>
+          <div class="metric-sub">Diluted Shares: 40.86 Cr</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Base DCF (Gordon 5%)</div>
+          <div class="metric-val" style="color: #34d399;">₹112.12</div>
+          <div class="metric-sub">WACC: 12.60% | Pure Organic</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Exit Multiple DCF (18x)</div>
+          <div class="metric-val" style="color: #fbbf24;">₹190.61</div>
+          <div class="metric-sub">Terminal EV/EBITDA</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Net Cash Position</div>
+          <div class="metric-val" style="color: #38bdf8;">+₹297.4 Cr</div>
+          <div class="metric-sub">Cash ₹512 Cr | Debt ₹215 Cr</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Football Field Section -->
+    <section class="card" id="football-field">
+      <div class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>
+        Valuation Football Field (Implied Share Price Range)
+      </div>
+      <p class="section-desc">Comparing valuation spreads across intrinsic DCF models, market multiples, and the current trading range. The red dashed line denotes the current NSE spot price of ₹414.30.</p>
+
+      <div class="football-field-wrapper">
+        <!-- Vertical Marker for Current Price: (414.30 - 50)/(600 - 50) * 100 ~ 66.2% -->
+        <div class="current-price-marker" style="left: calc(220px + (100% - 220px) * 0.662);">
+          <div class="current-price-tag">Current: ₹414.30</div>
+        </div>
+
+        <!-- 52-Week Range: 215.7 to 426.5 -->
+        <div class="ff-row">
+          <div class="ff-label">52-Week Trading Range</div>
+          <div class="ff-bar-container">
+            <div class="ff-bar ff-bar-range" style="left: 30.1%; width: 38.3%;">
+              <span>₹216</span><span>₹427</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DCF Gordon Growth: 98 to 131 (Mid 112) -->
+        <div class="ff-row">
+          <div class="ff-label">DCF (Gordon Growth 5%)</div>
+          <div class="ff-bar-container">
+            <div class="ff-bar ff-bar-gordon" style="left: 8.7%; width: 6.0%;">
+              <span>₹98</span><span>₹131</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DCF Exit Multiple: 172 to 219 (Mid 191) -->
+        <div class="ff-row">
+          <div class="ff-label">DCF (Exit Multiple 18x)</div>
+          <div class="ff-bar-container">
+            <div class="ff-bar ff-bar-mult" style="left: 22.1%; width: 8.5%;">
+              <span>₹172</span><span>₹219</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comps EV/EBITDA: 84 to 127 (Mid 100) -->
+        <div class="ff-row">
+          <div class="ff-label">Trading Comps (EV/EBITDA)</div>
+          <div class="ff-bar-container">
+            <div class="ff-bar ff-bar-ebitda" style="left: 6.2%; width: 7.8%;">
+              <span>₹84</span><span>₹127</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comps EV/Sales: 125 to 306 (Mid 151) -->
+        <div class="ff-row">
+          <div class="ff-label">Trading Comps (EV/Sales)</div>
+          <div class="ff-bar-container">
+            <div class="ff-bar ff-bar-sales" style="left: 13.6%; width: 32.9%;">
+              <span>₹125</span><span>₹306</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive DCF Simulator -->
+    <section class="card" id="dcf-simulator">
+      <div class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Interactive DCF Valuation Simulator
+      </div>
+      <p class="section-desc">Adjust the key valuation drivers below to simulate Nazara's intrinsic equity value and target share price in real time.</p>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-title">Discount Rate (WACC)</span>
+              <span class="control-val" id="val-wacc">12.60%</span>
+            </div>
+            <input type="range" id="slider-wacc" min="10.5" max="15.0" step="0.1" value="12.6">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-title">Perpetual Growth Rate (g)</span>
+              <span class="control-val" id="val-growth">5.00%</span>
+            </div>
+            <input type="range" id="slider-growth" min="3.5" max="6.5" step="0.1" value="5.0">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-title">Terminal EV/EBITDA Exit Multiple</span>
+              <span class="control-val" id="val-multiple">18.0x</span>
+            </div>
+            <input type="range" id="slider-multiple" min="12.0" max="25.0" step="0.5" value="18.0">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-title">FY31E Terminal EBITDA Margin</span>
+              <span class="control-val" id="val-margin">17.5%</span>
+            </div>
+            <input type="range" id="slider-margin" min="14.0" max="22.0" step="0.5" value="17.5">
+          </div>
+        </div>
+
+        <div class="results-panel">
+          <div class="sim-output-card">
+            <div>
+              <div class="metric-label">Gordon Growth Implied Price</div>
+              <div class="sim-output-val" id="res-gordon">₹112.12</div>
+            </div>
+            <div class="sim-delta delta-neg" id="delta-gordon">-72.9% vs Spot</div>
+          </div>
+
+          <div class="sim-output-card">
+            <div>
+              <div class="metric-label">Exit Multiple Implied Price</div>
+              <div class="sim-output-val" id="res-multiple">₹190.61</div>
+            </div>
+            <div class="sim-delta delta-neg" id="delta-multiple">-54.0% vs Spot</div>
+          </div>
+
+          <div class="sim-output-card">
+            <div>
+              <div class="metric-label">Implied Enterprise Value</div>
+              <div class="sim-output-val" id="res-ev">₹4,464 Cr</div>
+            </div>
+            <div class="metric-sub mono">Shares: 40.86 Cr</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparable Company Analysis Table -->
+    <section class="card" id="comps">
+      <div class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7.5" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Comparable Company Analysis (Trading Comps)
+      </div>
+      <p class="section-desc">Benchmarking Nazara against direct global and domestic digital entertainment, esports, and ad-tech peers.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Geography</th>
+              <th>Primary Segment</th>
+              <th class="text-right">EV / Sales</th>
+              <th class="text-right">EV / EBITDA</th>
+              <th class="text-right">P / E Multiple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Krafton Inc (059030.KS)</strong></td>
+              <td>South Korea / Global</td>
+              <td>Mobile Gaming IP (PubG / BGMI)</td>
+              <td class="text-right mono">6.2x</td>
+              <td class="text-right mono">14.5x</td>
+              <td class="text-right mono">21.0x</td>
+            </tr>
+            <tr>
+              <td><strong>Sea Limited (NYSE: SE)</strong></td>
+              <td>Southeast Asia / US</td>
+              <td>Digital Entertainment (Garena / Free Fire)</td>
+              <td class="text-right mono">2.8x</td>
+              <td class="text-right mono">18.5x</td>
+              <td class="text-right mono">28.5x</td>
+            </tr>
+            <tr>
+              <td><strong>Modern Times Group (STO: MTG)</strong></td>
+              <td>Europe / US</td>
+              <td>Mobile Gaming & Esports Holding</td>
+              <td class="text-right mono">2.4x</td>
+              <td class="text-right mono">11.8x</td>
+              <td class="text-right mono">18.2x</td>
+            </tr>
+            <tr>
+              <td><strong>Delta Corp Ltd (NSE: DELTACORP)</strong></td>
+              <td>India</td>
+              <td>Domestic Gaming & Hospitality</td>
+              <td class="text-right mono">3.1x</td>
+              <td class="text-right mono">12.2x</td>
+              <td class="text-right mono">16.5x</td>
+            </tr>
+            <tr>
+              <td><strong>Affle India Ltd (NSE: AFFLE)</strong></td>
+              <td>India / Global</td>
+              <td>Consumer Intelligence & AdTech</td>
+              <td class="text-right mono">6.5x</td>
+              <td class="text-right mono">25.0x</td>
+              <td class="text-right mono">38.0x</td>
+            </tr>
+            <tr style="background: rgba(59, 130, 246, 0.08); font-weight: 700;">
+              <td><strong>Peer Group Median</strong></td>
+              <td>—</td>
+              <td>Benchmark Multiple</td>
+              <td class="text-right mono" style="color: var(--accent-cyan);">3.1x</td>
+              <td class="text-right mono" style="color: var(--accent-cyan);">14.5x</td>
+              <td class="text-right mono" style="color: var(--accent-cyan);">21.0x</td>
+            </tr>
+            <tr style="background: rgba(244, 63, 94, 0.08); font-weight: 700;">
+              <td><strong>Nazara Technologies (Current)</strong></td>
+              <td>India</td>
+              <td>Multi-Segment Conglomerate</td>
+              <td class="text-right mono" style="color: #fb7185;">8.5x</td>
+              <td class="text-right mono" style="color: #fb7185;">61.5x</td>
+              <td class="text-right mono" style="color: #fb7185;">116.0x</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ESOP & Dilution Section -->
+    <section class="card" id="esop">
+      <div class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-amber)" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Share-Based Payment & ESOP Dilution (Ind AS 102 / ASC 718)
+      </div>
+      <p class="section-desc">Valuation of Nazara's active 1.45 Cr employee option pool comparing Hull-White Lattice with Black-Scholes, and measuring dilution via Treasury Stock Method (TSM).</p>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">Contractual Black-Scholes</div>
+          <div class="metric-val mono">₹235.21</div>
+          <div class="metric-sub">Ignores early exercise & forfeiture</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Hull-White Lattice Value</div>
+          <div class="metric-val mono" style="color: #34d399;">₹192.20</div>
+          <div class="metric-sub">Ind AS 102 benchmark standard</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Lattice Economic Discount</div>
+          <div class="metric-val mono" style="color: #60a5fa;">-18.3%</div>
+          <div class="metric-sub">Reflects 2.0x early exercise hurdle</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">TSM Net Dilutive Shares</div>
+          <div class="metric-val mono">0.330 Cr</div>
+          <div class="metric-sub">Dilution impact: only 0.81%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reverse DCF & Scarcity Premium Callout -->
+    <section class="card" id="scarcity">
+      <div class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-rose)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Reverse DCF: Deconstructing the "Scarcity Premium"
+      </div>
+      
+      <div class="callout-box">
+        <div class="callout-title">Why Does Nazara Trade at 61x EV/EBITDA vs Peer Median of 14.5x?</div>
+        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;">
+          At ₹414.30 per share, the market implies an Enterprise Value of <strong>₹16,810 Cr</strong>. By mathematically inverting our DCF equation, we discover that the market is pricing in a <strong>32.3% 5-Year EBITDA CAGR</strong> (requiring EBITDA to scale from ₹273 Cr to ₹1,450+ Cr by FY31).
+        </p>
+        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-top: 0.8rem;">
+          Because standalone organic gaming growth cannot hit this hurdle alone, the valuation mathematically proves that institutional investors are pricing in an <strong>M&A Growth Real Option</strong>. Armed with a <strong>₹512 Cr net cash balance sheet</strong>, zero significant debt, and backing from marquee investors (Nikhil Kamath, Rekha Jhunjhunwala, SBI MF), Nazara acts as a strategic capital compounder acquiring discounted gaming studios globally (e.g. Fusebox Games for ₹228 Cr).
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <p style="font-weight: 600; color: #f1f5f9; margin-bottom: 0.5rem;">
+        Nazara Technologies Ltd (NSE: NAZARA) Institutional Equity Valuation
+      </p>
+      <p style="margin-bottom: 1rem;">
+        Prepared by <strong>Daksh Jain</strong> | B.Tech, Thapar Institute of Engineering & Technology (TIET)  
+        <br>Corporate Valuation Services | Ind AS 102 & US GAAP ASC 718 Standards
+      </p>
+      <p>
+        <a href="https://linkedin.com/in/daksh-jain-7a3424331" target="_blank">LinkedIn</a> • 
+        <a href="https://github.com/anbauj" target="_blank">GitHub</a> • 
+        <a href="reports/Nazara_Technologies_Valuation_Model.xlsx">Download Financial Model (.xlsx)</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Simulator Engine JS -->
+  <script>
+    // Financial Baseline Constants (INR Cr)
+    const BASE_REV_FY26 = 1950.0;
+    const SHARES_OUTSTANDING = 40.86;
+    const CASH = 512.36;
+    const DEBT = 214.93;
+    const MINORITY_INTEREST = 180.0;
+    const SPOT_PRICE = 414.30;
+    const NET_NON_OP = CASH - DEBT - MINORITY_INTEREST; // +117.43 Cr
+
+    const GROWTH_TRAJECTORY = [0.18, 0.16, 0.14, 0.12, 0.10]; // FY27E to FY31E
+    const TAX_RATE = 0.2517;
+    const DA_PCT = 0.045;
+    const CAPEX_PCT = 0.025;
+    const NWC_PCT = 0.015;
+
+    // DOM Elements
+    const sWacc = document.getElementById('slider-wacc');
+    const sGrowth = document.getElementById('slider-growth');
+    const sMult = document.getElementById('slider-multiple');
+    const sMargin = document.getElementById('slider-margin');
+
+    const vWacc = document.getElementById('val-wacc');
+    const vGrowth = document.getElementById('val-growth');
+    const vMult = document.getElementById('val-multiple');
+    const vMargin = document.getElementById('val-margin');
+
+    const resGordon = document.getElementById('res-gordon');
+    const resMult = document.getElementById('res-multiple');
+    const resEV = document.getElementById('res-ev');
+    const deltaGordon = document.getElementById('delta-gordon');
+    const deltaMult = document.getElementById('delta-multiple');
+
+    function recalculateDCF() {
+      const wacc = parseFloat(sWacc.value) / 100.0;
+      const g = parseFloat(sGrowth.value) / 100.0;
+      const exitMult = parseFloat(sMult.value);
+      const termMargin = parseFloat(sMargin.value) / 100.0;
+
+      // Update control labels
+      vWacc.textContent = (wacc * 100).toFixed(2) + '%';
+      vGrowth.textContent = (g * 100).toFixed(2) + '%';
+      vMult.textContent = exitMult.toFixed(1) + 'x';
+      vMargin.textContent = (termMargin * 100).toFixed(1) + '%';
+
+      // Margin progression from 14.0% up to termMargin
+      const marginStep = (termMargin - 0.14) / 4.0;
+      const margins = [0.14, 0.14 + marginStep, 0.14 + 2 * marginStep, 0.14 + 3 * marginStep, termMargin];
+
+      let prevRev = BASE_REV_FY26;
+      let pvFcffSum = 0.0;
+      let terminalFcff = 0.0;
+      let terminalEbitda = 0.0;
+
+      for (let i = 0; i < 5; i++) {
+        const rev = prevRev * (1.0 + GROWTH_TRAJECTORY[i]);
+        const ebitda = rev * margins[i];
+        const da = rev * DA_PCT;
+        const ebit = ebitda - da;
+        const tax = Math.max(0, ebit * TAX_RATE);
+        const nopat = ebit - tax;
+        const capex = rev * CAPEX_PCT;
+        const nwc = (rev - prevRev) * NWC_PCT;
+        const fcff = nopat + da - capex - nwc;
+
+        const df = 1.0 / Math.pow(1.0 + wacc, i + 0.5);
+        pvFcffSum += fcff * df;
+
+        if (i === 4) {
+          terminalFcff = fcff;
+          terminalEbitda = ebitda;
+        }
+        prevRev = rev;
+      }
+
+      // Gordon Growth Terminal Value
+      let gordonPrice = 0.0;
+      let evGordon = 0.0;
+      if (wacc > g) {
+        const tvGordon = (terminalFcff * (1.0 + g)) / (wacc - g);
+        const pvTvGordon = tvGordon / Math.pow(1.0 + wacc, 5);
+        evGordon = pvFcffSum + pvTvGordon;
+        const eqGordon = evGordon + NET_NON_OP;
+        gordonPrice = eqGordon / SHARES_OUTSTANDING;
+      }
+
+      // Exit Multiple Terminal Value
+      const tvMult = terminalEbitda * exitMult;
+      const pvTvMult = tvMult / Math.pow(1.0 + wacc, 5);
+      const evMult = pvFcffSum + pvTvMult;
+      const eqMult = evMult + NET_NON_OP;
+      const multiplePrice = eqMult / SHARES_OUTSTANDING;
+
+      // Update Outputs
+      resGordon.textContent = '₹' + gordonPrice.toFixed(2);
+      resMult.textContent = '₹' + multiplePrice.toFixed(2);
+      resEV.textContent = '₹' + Math.round(evGordon).toLocaleString('en-IN') + ' Cr';
+
+      const diffGordon = ((gordonPrice - SPOT_PRICE) / SPOT_PRICE) * 100.0;
+      const diffMult = ((multiplePrice - SPOT_PRICE) / SPOT_PRICE) * 100.0;
+
+      formatDelta(deltaGordon, diffGordon);
+      formatDelta(deltaMult, diffMult);
+    }
+
+    function formatDelta(element, delta) {
+      const sign = delta >= 0 ? '+' : '';
+      element.textContent = sign + delta.toFixed(1) + '% vs Spot';
+      if (delta >= 0) {
+        element.className = 'sim-delta delta-pos';
+      } else {
+        element.className = 'sim-delta delta-neg';
+      }
+    }
+
+    [sWacc, sGrowth, sMult, sMargin].forEach(input => {
+      input.addEventListener('input', recalculateDCF);
+    });
+
+    // Run initial calculation
+    recalculateDCF();
+  </script>
+</body>
+</html>

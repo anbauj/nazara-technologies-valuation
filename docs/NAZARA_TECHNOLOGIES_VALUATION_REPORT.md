@@ -2,8 +2,8 @@
 
 **Engagement Type**: Comprehensive Fundamental Equity & Financial Instrument Valuation  
 **Industry Sector**: Gaming, Esports & Digital Media Technology  
-**Valuation Practice Alignment**: Kroll Valuation Services | Financial Valuation Group Standards  
-**Standards Compliance**: Ind AS 102 / US GAAP ASC 718 (Share-Based Payments) & ICAI Valuation Standards  
+**Nature of work**: Independent educational valuation; not affiliated with any firm  
+**Methodology reference**: Ind AS 102 / US GAAP ASC 718 (Share-Based Payments) & ICAI Valuation Standards  
 **Author**: Daksh Jain | B.Tech, Thapar Institute of Engineering & Technology (TIET)  
 **Valuation Date**: November 2024 / Base FY26E  
 

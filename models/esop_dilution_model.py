@@ -1,6 +1,6 @@
 """
 Nazara Technologies ESOP Scheme Valuation & Treasury Stock Method Dilution Model.
-Complies with Ind AS 102 / US GAAP ASC 718 Share-Based Payment standards.
+Follows Ind AS 102 / US GAAP ASC 718 Share-Based Payment standards.
 Integrates Hull-White Binomial Lattice to calculate option fair value and evaluates
 diluted share count impact on per-share DCF equity value.
 """

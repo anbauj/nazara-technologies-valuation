@@ -1,6 +1,6 @@
 # Nazara Technologies Ltd (NSE: NAZARA) — Institutional Equity & Financial Instrument Valuation Suite
-> Formatted to **Kroll Valuation Services & Corporate Finance Advisory Standards**  
-> Complies with **Ind AS 102 / US GAAP ASC 718** (Share-Based Payments) & ICAI Valuation Standards.
+> Independent student valuation project (not investment advice).  
+> Follows the methodology of **Ind AS 102 / US GAAP ASC 718** (Share-Based Payments) & ICAI Valuation Standards.
 
 ---
 

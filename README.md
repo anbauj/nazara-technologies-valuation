@@ -1,4 +1,6 @@
 # Nazara Technologies Ltd (NSE: NAZARA) — Institutional Equity & Financial Instrument Valuation Suite
+
+> **Independent personal project.** Built on my own initiative as a student. It was not commissioned by, done for, affiliated with or endorsed by any company or organisation named here. Company data is from public sources or is synthetic.
 > Independent student valuation project (not investment advice).  
 > Follows the methodology of **Ind AS 102 / US GAAP ASC 718** (Share-Based Payments) & ICAI Valuation Standards.
 

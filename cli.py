@@ -16,7 +16,7 @@ from utils.charting import generate_nazara_visuals
 def run_full_nazara_valuation(output_dir: str = "reports"):
     print("=" * 80)
     print("      NAZARA TECHNOLOGIES LTD (NSE: NAZARA) — INSTITUTIONAL VALUATION ENGINE")
-    print("         Corporate Valuation Advisory Practice | Financial Valuation Group")
+    print("     Independent personal project, for learning. Not done for any company.")
     print("=" * 80)
 
     # 1. WACC Calculation
@@ -103,7 +103,8 @@ def run_full_nazara_valuation(output_dir: str = "reports"):
 
     print("\n[+] ESOP & Share Dilution Findings:")
     print(f"  * Black-Scholes Contractual Fair Value: INR {esop_data['bsm_fair_value_per_option']:.2f}")
-    print(f"  * Hull-White Lattice Fair Value:        INR {esop_data['lattice_fair_value_per_option']:.2f} ({esop_data['lattice_discount_pct']}% discount)")
+    print(f"  * Hull-White Lattice Fair Value:        INR {esop_data['lattice_fair_value_per_option']:.2f} ({esop_data['lattice_discount_pct']}% vs Black-Scholes)")
+    print(f"  * Expected Cost per Option Granted:     INR {esop_data['expected_cost_per_option_granted']:.2f} ({esop_data['vesting_probability_pct']}% expected to vest)")
     print(f"  * Net Dilutive Shares (TSM Method):     {esop_data['net_dilutive_shares_cr']:.3f} Cr Shares ({esop_data['dilution_percentage']}% dilution)")
 
     # 6. Generate Excel Model

@@ -61,7 +61,7 @@ def export_nazara_valuation_workbook(
     ws1["A1"].alignment = Alignment(horizontal="center", vertical="center")
 
     ws1.merge_cells("A3:G3")
-    ws1["A3"] = "Corporate Valuation Advisory Practice | Financial Valuation Group Benchmark Model"
+    ws1["A3"] = "Independent personal project, for learning. Not prepared for, or reviewed by, any company"
     ws1["A3"].font = font_sub
     ws1["A3"].alignment = Alignment(horizontal="center", vertical="center")
 
@@ -346,15 +346,17 @@ def export_nazara_valuation_workbook(
 
     esop_table = [
         ("Current Spot Market Price (S)", esop_data["spot_price"], "₹#,##0.00", "Underlying equity market spot price"),
-        ("Weighted Average Strike Price (K)", esop_data["strike_price"], "₹#,##0.00", "Contractual exercise price of options pool"),
-        ("ESOP Options Outstanding", esop_data["options_outstanding_cr"], "#,##0.00\" Cr\"", "Active pool under Nazara ESOP 2020 & 2023 schemes"),
+        ("Weighted Average Strike Price (K)", esop_data["strike_price"], "₹#,##0.00", "Assumed average exercise price"),
+        ("ESOP Options Outstanding", esop_data["options_outstanding_cr"], "#,##0.00\" Cr\"", "Assumed pool size, not confirmed from company filings"),
         ("Contractual Expiration Term", esop_data["contractual_term"], "0.0\" Years\"", "Legal option duration"),
-        ("Weighted Average Vesting Cliff", esop_data["vesting_years"], "0.0\" Years\"", "Graded service vesting barrier"),
-        ("Asset Volatility (sigma)", esop_data["volatility"] / 100.0, "0.0%", "Historical 5-year annualized share volatility"),
-        ("Black-Scholes Contractual Fair Value", esop_data["bsm_fair_value_per_option"], "₹#,##0.00", "Unadjusted plain-vanilla option price"),
-        ("Hull-White Enhanced Lattice Fair Value", esop_data["lattice_fair_value_per_option"], "₹#,##0.00", "Ind AS 102 benchmark: models vesting & 2.0x hurdle"),
-        ("Lattice Economic Discount vs BSM", esop_data["lattice_discount_pct"] / 100.0, "-0.0%", "Haircut from forfeiture and early exercise behavior"),
-        ("Total ESOP Pool Liability (Lattice)", esop_data["total_esop_expense_lattice_cr"], "₹#,##0.00\" Cr\"", "Total share-based payment compensation cost"),
+        ("Weighted Average Vesting Cliff", esop_data["vesting_years"], "0.0\" Years\"", "Assumed average time until options can be used"),
+        ("Asset Volatility (sigma)", esop_data["volatility"] / 100.0, "0.0%", "Assumed annual share volatility"),
+        ("Black-Scholes Contractual Fair Value", esop_data["bsm_fair_value_per_option"], "₹#,##0.00", "Assumes that nobody exercises early"),
+        ("Hull-White Enhanced Lattice Fair Value", esop_data["lattice_fair_value_per_option"], "₹#,##0.00", "Value of an option that vests, with exercise at 2.0x the strike"),
+        ("Lattice Economic Discount vs BSM", esop_data["lattice_discount_pct"] / 100.0, "0.0%", "Effect of early exercise"),
+        ("Options Expected to Vest", esop_data["vesting_probability_pct"] / 100.0, "0.0%", "Leaving before vesting changes the number of options, not the value of each"),
+        ("Expected Cost per Option Granted", esop_data["expected_cost_per_option_granted"], "₹#,##0.00", "Fair value x options expected to vest. Not a fair value"),
+        ("Expected Cost of the Pool (Lattice)", esop_data["total_esop_expense_lattice_cr"], "₹#,##0.00\" Cr\"", "Fair value x options x share expected to vest"),
         ("Net Dilutive Shares (Treasury Stock Method)", esop_data["net_dilutive_shares_cr"], "#,##0.000\" Cr\"", "Incremental shares after proceeds share buyback"),
         ("Equity Dilution Percentage", esop_data["dilution_percentage"] / 100.0, "0.00%", "Dilution on total shares outstanding")
     ]

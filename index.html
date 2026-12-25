@@ -554,7 +554,7 @@
     <!-- Hero Section -->
     <section class="hero" id="summary">
       <div class="hero-meta">
-        <span class="hero-pill">Corporate Valuation Advisory</span>
+        <span class="hero-pill">Independent personal project</span>
         <span class="hero-pill">Standards: Ind AS 102 / ASC 718 methodology</span>
         <span class="hero-pill">DCF · Comps · ESOP dilution</span>
       </div>
@@ -815,23 +815,28 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-amber)" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         Share-Based Payment & ESOP Dilution (Ind AS 102 / ASC 718)
       </div>
-      <p class="section-desc">Valuation of Nazara's active 1.45 Cr employee option pool comparing Hull-White Lattice with Black-Scholes, and measuring dilution via Treasury Stock Method (TSM).</p>
+      <p class="section-desc">Employee options valued with a Hull-White lattice and with Black-Scholes, and their dilution by the Treasury Stock Method (TSM). The pool (1.45 Cr options at ₹320), vesting time, volatility and leaving rate are assumptions of this model, not figures confirmed from the company's filings.</p>
 
       <div class="metric-grid">
         <div class="metric-card">
-          <div class="metric-label">Contractual Black-Scholes</div>
+          <div class="metric-label">Black-Scholes (full 6 years)</div>
           <div class="metric-val mono">₹235.21</div>
-          <div class="metric-sub">Ignores early exercise & forfeiture</div>
+          <div class="metric-sub">Assumes nobody exercises early</div>
         </div>
         <div class="metric-card">
-          <div class="metric-label">Hull-White Lattice Value</div>
-          <div class="metric-val mono" style="color: #34d399;">₹192.20</div>
-          <div class="metric-sub">Ind AS 102 benchmark standard</div>
+          <div class="metric-label">Fair Value (Hull-White Lattice)</div>
+          <div class="metric-val mono" style="color: #34d399;">₹208.12</div>
+          <div class="metric-sub">Per option that vests</div>
         </div>
         <div class="metric-card">
-          <div class="metric-label">Lattice Economic Discount</div>
-          <div class="metric-val mono" style="color: #60a5fa;">-18.3%</div>
-          <div class="metric-sub">Reflects 2.0x early exercise hurdle</div>
+          <div class="metric-label">Fair Value vs Black-Scholes</div>
+          <div class="metric-val mono" style="color: #60a5fa;">-11.5%</div>
+          <div class="metric-sub">Early exercise at 2.0x the strike</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Expected Cost per Option Granted</div>
+          <div class="metric-val mono">₹190.69</div>
+          <div class="metric-sub">91.6% expected to vest</div>
         </div>
         <div class="metric-card">
           <div class="metric-label">TSM Net Dilutive Shares</div>
@@ -839,6 +844,7 @@
           <div class="metric-sub">Dilution impact: only 0.81%</div>
         </div>
       </div>
+      <p class="section-desc" style="margin-top: 1rem; margin-bottom: 0;"><strong>Correction, December 2026.</strong> An earlier version gave ₹192.20 (18.3% below Black-Scholes) as the fair value. It wrongly included employees who leave before vesting; they change the number of options, not the value of each one. The dilution figures did not change.</p>
     </section>
 
     <!-- Reverse DCF & Scarcity Premium Callout -->
@@ -869,7 +875,7 @@
       </p>
       <p style="margin-bottom: 1rem;">
         Prepared by <strong>Daksh Jain</strong> | B.Tech, Thapar Institute of Engineering & Technology (TIET)  
-        <br>Corporate Valuation Services | Ind AS 102 & US GAAP ASC 718 Standards
+        <br>Independent personal project, not done for any company | Option method as in Ind AS 102 and US GAAP ASC 718
       </p>
       <p>
         <a href="https://linkedin.com/in/daksh-jain-7a3424331" target="_blank">LinkedIn</a> • 

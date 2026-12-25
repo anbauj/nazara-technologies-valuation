@@ -12,7 +12,7 @@ This project provides an institutional-grade, multi-methodology equity valuation
 The valuation incorporates:
 1. **5-Year Discounted Cash Flow (DCF)**: Unlevered Free Cash Flow (FCFF) forecast, CAPM-derived WACC (12.60%), Terminal Value via Gordon Growth ($g=5.0\%$) and Exit Multiples (18.0x EV/EBITDA).
 2. **Comparable Company Analysis (CCA / Trading Comps)**: Benchmarked against Krafton, Sea Limited, Modern Times Group, Delta Corp, and Affle India.
-3. **Financial Instrument & ESOP Valuation**: Hull-White (2004) Binomial Lattice vs. Black-Scholes modeling of Nazara's active ESOP pool under Ind AS 102, plus Treasury Stock Method (TSM) dilution analysis.
+3. **Financial Instrument & ESOP Valuation**: Hull-White (2004) Binomial Lattice vs. Black-Scholes for an **assumed** employee option pool (the inputs are not confirmed from company filings): fair value ₹208.12 per option, 11.5% below Black-Scholes, plus Treasury Stock Method (TSM) dilution. *Corrected in December 2026: the earlier ₹192.20 wrongly included employees who leave before vesting.*
 4. **Reverse DCF & Scarcity Premium Analysis**: Quantifies the mathematical growth and M&A hurdle rates (~32% EBITDA CAGR) implied by the market price (₹414.30 vs intrinsic DCF ₹112.12).
 5. **Dynamic Audit-Ready Excel Financial Model**: 5 formatted tabs with dynamic schedules and 2D sensitivity grids.
 
@@ -60,6 +60,12 @@ python cli.py
 ```
 This automatically computes all models, renders ASCII summary tables, exports `Nazara_Technologies_Valuation_Model.xlsx`, and generates the football field chart.
 
+### 3. Run the Tests
+```bash
+pip install pytest
+pytest
+```
+
 ---
 
 ## Repository Structure
@@ -83,6 +89,9 @@ nazara-technologies-valuation/
 │
 ├── docs/
 │   └── NAZARA_TECHNOLOGIES_VALUATION_REPORT.md  # Complete 10-page research report
+│
+├── tests/
+│   └── test_esop_model.py      # Option model against known values
 │
 ├── cli.py                      # Main pipeline execution runner
 └── README.md

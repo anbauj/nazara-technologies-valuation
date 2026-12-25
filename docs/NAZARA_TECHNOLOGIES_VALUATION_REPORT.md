@@ -1,8 +1,8 @@
 # Institutional Valuation Report: Nazara Technologies Ltd (NSE: NAZARA)
 
-**Engagement Type**: Comprehensive Fundamental Equity & Financial Instrument Valuation  
+**Scope**: Fundamental equity valuation and an employee option model  
 **Industry Sector**: Gaming, Esports & Digital Media Technology  
-**Nature of work**: Independent educational valuation; not affiliated with any firm  
+**Nature of work**: Independent personal project, for learning; not done for, or affiliated with, any company  
 **Methodology reference**: Ind AS 102 / US GAAP ASC 718 (Share-Based Payments) & ICAI Valuation Standards  
 **Author**: Daksh Jain | B.Tech, Thapar Institute of Engineering & Technology (TIET)  
 **Valuation Date**: November 2024 / Base FY26E  
@@ -163,13 +163,13 @@ Nazara was benchmarked against global leaders in mobile gaming, digital entertai
 
 ## 6. Financial Instrument & ESOP Valuation (Ind AS 102 / ASC 718)
 
-Nazara utilizes equity stock options (ESOP 2020 and ESOP 2023 schemes) to retain tier-1 engineering and gaming production talent across subsidiaries.
+Nazara grants employee stock options. This section shows how such options are valued and how they dilute shareholders. **The pool size, exercise price, vesting time, volatility and leaving rate below are assumptions of this model, not figures confirmed from the company's filings.**
 
-### Valuation of ESOP Pool (Hull-White Binomial Lattice vs. Black-Scholes):
+### Assumptions (Hull-White Binomial Lattice vs. Black-Scholes):
 * **Spot Price ($S$)**: ₹414.30
 * **Weighted Average Strike Price ($K$)**: ₹320.00 (In-the-Money)
 * **Options Outstanding**: 1.45 Cr Options (~3.55% of total share capital)
-* **Vesting Period ($T_{vest}$)**: 2.5 Years (Graded vesting schedule)
+* **Vesting Period ($T_{vest}$)**: 2.5 Years (average)
 * **Contractual Term ($T$)**: 6.0 Years
 * **Stock Volatility ($\sigma$)**: 38.0% p.a.
 * **Risk-Free Rate ($r$)**: 7.05%
@@ -177,14 +177,17 @@ Nazara utilizes equity stock options (ESOP 2020 and ESOP 2023 schemes) to retain
 * **Pre-Vesting Forfeiture Rate**: 3.5% p.a.
 
 ### Valuation Results:
-1. **Contractual Black-Scholes Fair Value**: **₹235.21 per option** (Total liability: ₹341.05 Cr)
-2. **Hull-White Binomial Lattice Fair Value**: **₹192.20 per option** (Total liability: ₹278.69 Cr)
-   * **Economic Discount**: **-18.3% haircut** due to non-transferability, vesting barriers, and early exercise.
-3. **Treasury Stock Method (TSM) Dilution Impact**:
+1. **Black-Scholes over the full 6 years**: **₹235.21 per option**
+2. **Hull-White lattice fair value**: **₹208.12 per option**, 11.5% lower, because employees exercise at 2.0x the strike instead of waiting.
+3. **Expected cost**: with 3.5% leaving a year, 91.6% of the options are expected to vest after 2.5 years. The cost is ₹208.12 × 91.6% = **₹190.69 per option granted**, or **₹276.49 Cr** for the assumed pool.
+   * Leaving before vesting changes the number of options, not the value of each one (Ind AS 102 and ASC 718).
+4. **Treasury Stock Method (TSM) Dilution Impact**:
    * Cash proceeds received upon exercise: $1.45\text{ Cr} \times \text{₹320} = \text{₹464.0 Cr}$.
    * Shares repurchased at market price (₹414.30): $\frac{464.0}{414.30} = 1.120\text{ Cr Shares}$.
    * **Net Incremental Dilutive Shares**: $1.45 - 1.12 = \mathbf{0.330\text{ Cr Shares}}$.
    * **Net Equity Dilution**: **0.81%** on basic shares outstanding (minimal per-share dilution impact of ₹0.91/share).
+
+> **Correction, December 2026.** An earlier version gave ₹192.20 (-18.3%) as the fair value. It wrongly included employees who leave before vesting, and its 100-step tree had no price exactly at the exercise level. The dilution figures did not change.
 
 ---
 
@@ -218,8 +221,8 @@ To justify an Enterprise Value of ₹16,810 Cr at a 12.60% WACC and 18x exit mul
 ## 9. Deliverables & Model Verification
 
 All underlying models, formulas, and visual analytics have been programmatically generated and validated:
-* **Interactive Financial Model**: [`reports/Nazara_Technologies_Valuation_Model.xlsx`](file:///C:/Users/admin/.gemini/antigravity/scratch/nazara-technologies-valuation/reports/Nazara_Technologies_Valuation_Model.xlsx)
-* **Valuation Football Field Chart**: [`reports/nazara_football_field.png`](file:///C:/Users/admin/.gemini/antigravity/scratch/nazara-technologies-valuation/reports/nazara_football_field.png)
-* **2D Sensitivity Heatmap**: [`reports/nazara_dcf_sensitivity_grid.png`](file:///C:/Users/admin/.gemini/antigravity/scratch/nazara-technologies-valuation/reports/nazara_dcf_sensitivity_grid.png)
-* **Segment Revenue Decomposition**: [`reports/nazara_revenue_segments.png`](file:///C:/Users/admin/.gemini/antigravity/scratch/nazara-technologies-valuation/reports/nazara_revenue_segments.png)
-* **Executable CLI Pipeline**: [`cli.py`](file:///C:/Users/admin/.gemini/antigravity/scratch/nazara-technologies-valuation/cli.py)
+* **Interactive Financial Model**: [`reports/Nazara_Technologies_Valuation_Model.xlsx`](../reports/Nazara_Technologies_Valuation_Model.xlsx)
+* **Valuation Football Field Chart**: [`reports/nazara_football_field.png`](../reports/nazara_football_field.png)
+* **2D Sensitivity Heatmap**: [`reports/nazara_dcf_sensitivity_grid.png`](../reports/nazara_dcf_sensitivity_grid.png)
+* **Segment Revenue Decomposition**: [`reports/nazara_revenue_segments.png`](../reports/nazara_revenue_segments.png)
+* **Executable CLI Pipeline**: [`cli.py`](../cli.py)

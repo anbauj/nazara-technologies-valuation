@@ -32,7 +32,7 @@ Using a rigorous multi-methodology framework combining **Discounted Cash Flow (D
 Trading Comps (EV/Sales)   : [==== Rs. 125 ===== Rs. 151 ===== Rs. 306 ====]
 Trading Comps (EV/EBITDA)  : [=== Rs. 84 === Rs. 100 === Rs. 127 ===]
 DCF (Exit Multiple 18x)    : [====== Rs. 172 ===== Rs. 191 ===== Rs. 219 ======]
-DCF (Gordon Growth 5%)     : [=== Rs. 98 === Rs. 112 === Rs. 131 ===]
+DCF (Gordon Growth 5%)     : [=== Rs. 98 === Rs. 112 === Rs. 132 ===]
 52-Week Market Range       : [==================== Rs. 216 ===== Rs. 414 [Current] == Rs. 427 =]
 +-------------------------------------------------------------------------------------------------+
 ```
@@ -197,11 +197,13 @@ The table below illustrates the sensitivity of Nazara's implied share price (in 
 
 | WACC (%) \ Growth Rate ($g$) | 4.0% | 4.5% | 5.0% (Base) | 5.5% | 6.0% |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **11.10%** | ₹127.42 | ₹136.25 | ₹146.74 | ₹159.39 | ₹174.92 |
-| **11.85%** | ₹113.67 | ₹120.73 | ₹129.02 | ₹138.86 | ₹150.72 |
-| **12.60% (Base)** | ₹102.10 | ₹107.86 | **₹114.56** | ₹122.42 | ₹131.75 |
-| **13.35%** | ₹92.25 | ₹96.98 | ₹102.43 | ₹108.77 | ₹116.22 |
-| **14.10%** | ₹83.78 | ₹87.69 | ₹92.17 | ₹97.35 | ₹103.37 |
+| **11.10%** | ₹123.99 | ₹131.44 | ₹140.11 | ₹150.33 | ₹162.55 |
+| **11.85%** | ₹111.93 | ₹117.82 | ₹124.57 | ₹132.38 | ₹141.52 |
+| **12.60% (Base)** | ₹102.00 | ₹106.75 | **₹112.12** | ₹118.25 | ₹125.31 |
+| **13.35%** | ₹93.68 | ₹97.57 | ₹101.93 | ₹106.84 | ₹112.43 |
+| **14.10%** | ₹86.61 | ₹89.85 | ₹93.44 | ₹97.45 | ₹101.95 |
+
+> **Correction, December 2026.** An earlier version of this table did not match the model (it showed ₹114.56 for the base case). It now holds the values that `python cli.py` writes to the workbook.
 
 ---
 

@@ -289,6 +289,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.8rem;
       padding: 0 0.75rem;
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -427,6 +428,25 @@
 
     .delta-neg { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
     .delta-pos { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+    /* Phones: the menu wraps, and each label stands above its bar */
+    @media (max-width: 700px) {
+      header { position: static; padding: 0.85rem 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+      .container { padding: 1.5rem 0.75rem 3rem; }
+      .hero, .card { padding: 1.2rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .section-title svg { flex-shrink: 0; }
+      .football-field-wrapper { padding: 1rem; margin-top: 2.5rem; }
+      .ff-row { flex-direction: column; align-items: stretch; gap: 0.3rem; }
+      .ff-label { width: auto; display: flex; justify-content: space-between; font-size: 0.78rem; position: relative; z-index: 11; background: #0f172a; }
+      .ff-label::after { content: attr(data-range); font-family: var(--font-mono); color: var(--text-main); }
+      .ff-bar-container { flex: none; height: 22px; }
+      .ff-bar span { display: none; }
+      .current-price-marker { left: calc(1rem + (100% - 2rem) * 0.662) !important; }
+      .controls-panel, .results-panel { padding: 1rem; }
+      .sim-output-card { flex-wrap: wrap; gap: 0.5rem; }
+    }
 
     /* Tables */
     .table-responsive {
@@ -606,7 +626,7 @@
 
         <!-- 52-Week Range: 215.7 to 426.5 -->
         <div class="ff-row">
-          <div class="ff-label">52-Week Trading Range</div>
+          <div class="ff-label" data-range="₹216 – ₹427">52-Week Trading Range</div>
           <div class="ff-bar-container">
             <div class="ff-bar ff-bar-range" style="left: 30.1%; width: 38.3%;">
               <span>₹216</span><span>₹427</span>
@@ -614,19 +634,19 @@
           </div>
         </div>
 
-        <!-- DCF Gordon Growth: 98 to 131 (Mid 112) -->
+        <!-- DCF Gordon Growth: 98 to 132 (Mid 112) -->
         <div class="ff-row">
-          <div class="ff-label">DCF (Gordon Growth 5%)</div>
+          <div class="ff-label" data-range="₹98 – ₹132">DCF (Gordon Growth 5%)</div>
           <div class="ff-bar-container">
-            <div class="ff-bar ff-bar-gordon" style="left: 8.7%; width: 6.0%;">
-              <span>₹98</span><span>₹131</span>
+            <div class="ff-bar ff-bar-gordon" style="left: 8.7%; width: 6.3%;">
+              <span>₹98</span><span>₹132</span>
             </div>
           </div>
         </div>
 
         <!-- DCF Exit Multiple: 172 to 219 (Mid 191) -->
         <div class="ff-row">
-          <div class="ff-label">DCF (Exit Multiple 18x)</div>
+          <div class="ff-label" data-range="₹172 – ₹219">DCF (Exit Multiple 18x)</div>
           <div class="ff-bar-container">
             <div class="ff-bar ff-bar-mult" style="left: 22.1%; width: 8.5%;">
               <span>₹172</span><span>₹219</span>
@@ -636,7 +656,7 @@
 
         <!-- Comps EV/EBITDA: 84 to 127 (Mid 100) -->
         <div class="ff-row">
-          <div class="ff-label">Trading Comps (EV/EBITDA)</div>
+          <div class="ff-label" data-range="₹84 – ₹127">Trading Comps (EV/EBITDA)</div>
           <div class="ff-bar-container">
             <div class="ff-bar ff-bar-ebitda" style="left: 6.2%; width: 7.8%;">
               <span>₹84</span><span>₹127</span>
@@ -646,7 +666,7 @@
 
         <!-- Comps EV/Sales: 125 to 306 (Mid 151) -->
         <div class="ff-row">
-          <div class="ff-label">Trading Comps (EV/Sales)</div>
+          <div class="ff-label" data-range="₹125 – ₹306">Trading Comps (EV/Sales)</div>
           <div class="ff-bar-container">
             <div class="ff-bar ff-bar-sales" style="left: 13.6%; width: 32.9%;">
               <span>₹125</span><span>₹306</span>
@@ -897,6 +917,7 @@
     const NET_NON_OP = CASH - DEBT - MINORITY_INTEREST; // +117.43 Cr
 
     const GROWTH_TRAJECTORY = [0.18, 0.16, 0.14, 0.12, 0.10]; // FY27E to FY31E
+    const MODEL_MARGINS = [0.14, 0.15, 0.16, 0.168, 0.175]; // FY27E to FY31E
     const TAX_RATE = 0.2517;
     const DA_PCT = 0.045;
     const CAPEX_PCT = 0.025;
@@ -931,9 +952,8 @@
       vMult.textContent = exitMult.toFixed(1) + 'x';
       vMargin.textContent = (termMargin * 100).toFixed(1) + '%';
 
-      // Margin progression from 14.0% up to termMargin
-      const marginStep = (termMargin - 0.14) / 4.0;
-      const margins = [0.14, 0.14 + marginStep, 0.14 + 2 * marginStep, 0.14 + 3 * marginStep, termMargin];
+      // Same margin path as models/dcf_model.py (14.0, 15.0, 16.0, 16.8, 17.5%), stretched so that it ends at termMargin
+      const margins = MODEL_MARGINS.map(m => 0.14 + (m - 0.14) * (termMargin - 0.14) / 0.035);
 
       let prevRev = BASE_REV_FY26;
       let pvFcffSum = 0.0;

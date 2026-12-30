@@ -27,7 +27,7 @@ The valuation incorporates:
 Trading Comps (EV/Sales)   : [==== Rs. 125 ===== Rs. 151 ===== Rs. 306 ====]
 Trading Comps (EV/EBITDA)  : [=== Rs. 84 === Rs. 100 === Rs. 127 ===]
 DCF (Exit Multiple 18x)    : [====== Rs. 172 ===== Rs. 191 ===== Rs. 219 ======]
-DCF (Gordon Growth 5%)     : [=== Rs. 98 === Rs. 112 === Rs. 131 ===]
+DCF (Gordon Growth 5%)     : [=== Rs. 98 === Rs. 112 === Rs. 132 ===]
 52-Week Market Range       : [==================== Rs. 216 ===== Rs. 414 [Current] == Rs. 427 =]
 +-------------------------------------------------------------------------------------------------+
 ```
@@ -91,7 +91,8 @@ nazara-technologies-valuation/
 │   └── NAZARA_TECHNOLOGIES_VALUATION_REPORT.md  # Complete 10-page research report
 │
 ├── tests/
-│   └── test_esop_model.py      # Option model against known values
+│   ├── test_esop_model.py      # Option model against known values
+│   └── test_published_numbers.py  # Report, workbook and website against the model
 │
 ├── cli.py                      # Main pipeline execution runner
 └── README.md
